@@ -13,6 +13,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: shops/*/package-lock.json
+
+      # A broken shop must not block the rest of the site: it is left out of
+      # the upload so the server keeps its last good deploy.
+      - name: Build bundled shops
+        run: scripts/build-shops.sh || true
+
+      - name: Stage site
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          for d in shops/*/dist; do
+            slug=$(basename "$(dirname "$d")")
+            grep -qx "$slug" failed-shops.txt && continue
+            rm -rf "_site/shops/$slug" && cp -r "$d" "_site/shops/$slug"
+          done
+          sed 's|.*|--exclude=/shops/&/|' failed-shops.txt > _excludes
+
       - name: Upload to VPS
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
@@ -22,4 +44,5 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -rz --delete --exclude='.*' --exclude=scripts --exclude=README.md \
-            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/bazaarche.zzb.cx/"
+            $(cat _excludes) \
+            _site/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/var/www/bazaarche.zzb.cx/"
