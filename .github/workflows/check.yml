@@ -17,3 +17,12 @@ jobs:
         run: |
           files=$(git diff --name-only --diff-filter=d "origin/${{ github.base_ref }}...HEAD" -- '*.html')
           if [ -n "$files" ]; then npx --yes html-validate@9 $files; else echo "No HTML changed."; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Build changed shop
+        run: |
+          slugs=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- shops/ | cut -d/ -f2 | sort -u)
+          if [ -n "$slugs" ]; then scripts/build-shops.sh $slugs; else echo "No shop changed."; fi

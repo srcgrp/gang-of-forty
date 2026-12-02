@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 api/mentor-*.html
+failed-shops.txt
+shops/*/dist/
