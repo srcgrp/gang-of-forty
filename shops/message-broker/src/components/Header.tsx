@@ -23,7 +23,7 @@ export default function Header({ categories, shop }: HeaderProps) {
         <a href="#top" className="logo" aria-label="بازگشت به ابتدای صفحه">
         
           <span className="logo-text">
-            <strong>سوپرمارکت نمونه</strong>
+             <strong>ّFreshio</strong>
             <small>تازه، نزدیک، به‌صرفه</small>
           </span>
         </a>
