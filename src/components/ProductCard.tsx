@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react'
-import type { Product, Offer } from '../types'
+import type { Product, Offer, Stock } from '../types'
 import { CART_TOAST_EVENT } from './CartToast'
 import { useCartStore } from '../hooks/useCartStore'
 
 interface ProductCardProps {
   product: Product
   offer?: Offer
+  stock: Stock
   onAdd: (productId: number) => void
 }
 
-export default function ProductCard({ product, offer, onAdd }: ProductCardProps): ReactNode {
+export default function ProductCard({ product, offer, stock, onAdd }: ProductCardProps): ReactNode {
+  const isAvailable = (stock.items[String(product.id)] ?? 0) > 0
   const cartQuantity = useCartStore((state) =>
     state.lines.find((line) => line.productId === product.id)?.quantity ?? 0
   )
@@ -19,6 +21,7 @@ export default function ProductCard({ product, offer, onAdd }: ProductCardProps)
     : null
 
   const handleAdd = () => {
+    if (!isAvailable) return
     onAdd(product.id)
     window.dispatchEvent(new CustomEvent(CART_TOAST_EVENT, {
       detail: `${product.name} به سبد خرید اضافه شد`,
@@ -26,8 +29,9 @@ export default function ProductCard({ product, offer, onAdd }: ProductCardProps)
   }
 
   return (
-    <article className="product">
+    <article className={`product${isAvailable ? '' : ' out-of-stock'}`}>
       <span className="product-emoji">{product.emoji}</span>
+      {!isAvailable && <span className="unavailable-badge">ناموجود</span>}
       {offer && (
         <span className="discount-badge">{offer.percent}%</span>
       )}
@@ -55,6 +59,7 @@ export default function ProductCard({ product, offer, onAdd }: ProductCardProps)
           <button
             type="button"
             onClick={handleAdd}
+            disabled={!isAvailable}
             aria-label={cartQuantity > 0 ? `افزودن یک ${product.name}` : `افزودن ${product.name} به سبد خرید`}
           >
             +

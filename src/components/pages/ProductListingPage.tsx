@@ -6,17 +6,25 @@ import { useCatalogContext } from '../../context/CatalogContext'
 import { useCartStore } from '../../hooks/useCartStore'
 import ProductCard from '../ProductCard'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { useSearchContext } from '../../context/SearchContext'
+import { matchesSearch } from '../../catalog/search'
 
 const route = getRouteApi('/plp/$carouselId')
 
 export default function ProductListingPage(): ReactNode {
   const { carouselId } = route.useParams()
   const catalog = useCatalogContext()
+  const { query } = useSearchContext()
   const addToCart = useCartStore((state) => state.add)
   const revealRef = useScrollReveal<HTMLElement>()
-  const products = getProductsForCarousel(catalog, carouselId)
+  const categoryProducts = getProductsForCarousel(catalog, carouselId)
 
-  if (!products) return <p>این فهرست پیدا نشد</p>
+  if (!categoryProducts) return <p>این فهرست پیدا نشد</p>
+  const products = query.trim()
+    ? categoryProducts.filter((product) => {
+      return matchesSearch(query, product.name, product.unit)
+    })
+    : categoryProducts
 
   const carousel = catalog.carousels.find((item) => item.id === carouselId)
   const category = catalog.categories.find((item) => item.slug === carouselId)
@@ -26,20 +34,21 @@ export default function ProductListingPage(): ReactNode {
     offers.find((offer) => offer.productId === productId)
 
   return (
-    <section ref={revealRef} className="section scroll-reveal">
+    <section ref={revealRef} className="section product-listing-page scroll-reveal">
       <div className="section-title">
-        <h2>{carousel?.emoji ?? category?.emoji} {carousel?.title ?? category?.name}</h2>
+        <h2>{query.trim() ? `نتایج جست‌وجو برای «${query}»` : `${carousel?.emoji ?? category?.emoji} ${carousel?.title ?? category?.name}`}</h2>
       </div>
-      <div className="products" tabIndex={0}>
+      {products.length > 0 ? <div className="products product-listing-grid" tabIndex={0}>
         {products.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
             offer={findOffer(product.id)}
+            stock={catalog.stock}
             onAdd={addToCart}
           />
         ))}
-      </div>
+      </div> : <p role="status">محصولی با این مشخصات پیدا نشد.</p>}
     </section>
   )
 }

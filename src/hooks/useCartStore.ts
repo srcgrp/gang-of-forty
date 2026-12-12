@@ -12,6 +12,7 @@ interface CartActions {
   add: (productId: number) => void
   decrement: (productId: number) => void
   remove: (productId: number) => void
+  clear: () => void
   getTotal: (products: Product[]) => number
 }
 
@@ -55,6 +56,11 @@ export const useCartStore = create<CartStore>((set, get) => {
           itemCount: getCartItemCount(newLines),
         }
       })
+    },
+
+    clear: () => {
+      saveCart([])
+      set({ lines: [], itemCount: 0 })
     },
 
     getTotal: (products: Product[]) => {

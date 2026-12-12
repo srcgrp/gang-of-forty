@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import type { Product, Offer } from '../types'
+import type { Product, Offer, Stock } from '../types'
 import ProductCard from './ProductCard'
 import { useCartStore } from '../hooks/useCartStore'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -11,6 +11,7 @@ interface ProductCarouselProps {
   emoji: string
   products: Product[]
   offers?: Offer[]
+  stock: Stock
 }
 
 export default function ProductCarousel({
@@ -19,6 +20,7 @@ export default function ProductCarousel({
   emoji,
   products,
   offers = [],
+  stock,
 }: ProductCarouselProps): ReactNode {
   const addToCart = useCartStore((state) => state.add)
   const revealRef = useScrollReveal<HTMLElement>()
@@ -42,6 +44,7 @@ export default function ProductCarousel({
             key={product.id}
             product={product}
             offer={getProductOffer(product.id)}
+            stock={stock}
             onAdd={addToCart}
           />
         ))}

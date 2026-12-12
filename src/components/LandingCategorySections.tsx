@@ -53,6 +53,7 @@ export default function LandingCategorySections({
             emoji={category.emoji}
             products={products}
             offers={catalog.offers}
+            stock={catalog.stock}
           />
         )
       })}

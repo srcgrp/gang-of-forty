@@ -43,14 +43,12 @@ export default function PopularCategories(): ReactNode {
           imgSrc={drinksImg}
           alt="نوشیدنیها"
           label="نوشیدنیها"
-          loading="eager"
         />
         <CategoryCard
           hash="categories"
           imgSrc={cosmeticsImg}
           alt="آرایشی و بهداشتی"
           label="آرایشی و بهداشتی"
-          loading="eager"
         />
       </div>
     </section>

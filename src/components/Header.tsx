@@ -6,20 +6,18 @@ import SearchBox from './Header/SearchBox'
 import Nav from './Header/Nav'
 import ThemeToggle from './ThemeToggle'
 import SpaceMarketLogo from './SpaceMarketLogo'
+import { useSearchContext } from '../context/SearchContext'
 
 interface HeaderProps {
   cartCount: number
   categories: Category[]
-  selectedCategoryId: number | null
-  onCategoryPick: (categoryId: number) => void
 }
 
 export default function Header({
   cartCount,
   categories,
-  selectedCategoryId,
-  onCategoryPick,
 }: HeaderProps): ReactNode {
+  const { setQuery } = useSearchContext()
   return (
     <header>
       <TopBar />
@@ -30,7 +28,7 @@ export default function Header({
           <i></i>
           <i></i>
         </label>
-        <Link to="." hash="top" className="logo" aria-label="اسپیس مارکت">
+        <Link to="/" className="logo" aria-label="اسپیس مارکت" onClick={() => setQuery('')}>
           <SpaceMarketLogo />
           <span className="logo-name">اسپیس مارکت</span>
         </Link>
@@ -46,11 +44,7 @@ export default function Header({
           <b key={cartCount} aria-live="polite">{cartCount}</b>
         </Link>
       </div>
-      <Nav
-        categories={categories}
-        selectedCategoryId={selectedCategoryId}
-        onCategoryPick={onCategoryPick}
-      />
+      <Nav categories={categories} />
     </header>
   )
 }

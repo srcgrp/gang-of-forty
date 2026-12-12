@@ -3,13 +3,14 @@
  * No DOM access, no fetch, no localStorage, no input mutation.
  */
 
-import type { Category, HomeCarousel, Offer, Product } from "../types.js";
+import type { Category, HomeCarousel, Offer, Product, Stock } from "../types.js";
 
 export interface Catalog {
   products: Product[];
   categories: Category[];
   offers: Offer[];
   carousels: HomeCarousel[];
+  stock: Stock;
 }
 
 export function getProductsForCarousel(
