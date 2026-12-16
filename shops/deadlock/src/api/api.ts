@@ -53,7 +53,7 @@ export function isCategory(c: unknown): c is Category {
     typeof c.color === "string")
 }
 export async function getJSON(fileName: ApiFile): Promise<unknown> {
-    const baseUrl = import.meta.env.VITE_API_URL;
+    const baseUrl = import.meta.env.VITE_API_URL || "/api";
     const res = await fetch(`${baseUrl}/${fileName}.json`);
   if (!res.ok) {
     throw new Error(`${fileName}: HTTP ${res.status}`);

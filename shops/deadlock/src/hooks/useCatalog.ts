@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { getJSON, isOffer, isProduct, isStock } from "../api/api";
 import { keepValid } from "../api/validation";
 import type { Catalog, LoadState } from "../types";
 
-export function useCatalog() {
+export function useCatalogRequest() {
   const [state, setState] = useState<LoadState<Catalog>>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -40,4 +40,12 @@ export function useCatalog() {
   };
 
   return { state, retry };
+}
+
+export const CatalogContext = createContext<ReturnType<typeof useCatalogRequest> | null>(null);
+
+export function useCatalog() {
+  const catalog = useContext(CatalogContext);
+  if (!catalog) throw new Error("Catalog provider is missing");
+  return catalog;
 }

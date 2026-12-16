@@ -1,4 +1,5 @@
-const FOOTER_LINKS = ["چادر مسافرتی", "کیسه خواب", "لوازم آتش", "کفش کوهنوردی"];
+import { Link } from "@tanstack/react-router";
+import { CAROUSELS } from "../catalog/carousels";
 
 export default function Footer() {
   return (
@@ -6,13 +7,15 @@ export default function Footer() {
       <div className="footer-content">
         <section className="footer-section about">
           <h3>درباره هرمان شاپ</h3>
-          <p>تأمین‌کننده تجهیزات حرفه‌ای کمپینگ و طبیعت‌گردی برای تجربه‌ای امن و لذت‌بخش در دل طبیعت.</p>
+          <p>هرمان شاپ، فروشگاه محصولات خوراکی و نیازهای روزمره.</p>
           <address>آدرس: تهران، خیابان ولیعصر، بالاتر از پارک وی، پلاک ۱۲</address>
           <p id="contact">تلفن: <span dir="ltr">۰۲۱ - ۸۸۷۷۶۶۵۵</span></p>
         </section>
         <section className="footer-section links">
           <h3>لینک دسته‌ها</h3>
-          <ul>{FOOTER_LINKS.map((label) => <li key={label}><a href="#categories">{label}</a></li>)}</ul>
+          <ul>{CAROUSELS.slice(2).map((category) => <li key={category.id}>
+            <Link to="/plp/$carouselId" params={{ carouselId: category.id }} search={{ sort: "default" }}>{category.title}</Link>
+          </li>)}</ul>
         </section>
         <section className="footer-section hours">
           <h3>ساعت کاری</h3>

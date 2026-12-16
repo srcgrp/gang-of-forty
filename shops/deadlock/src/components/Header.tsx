@@ -1,24 +1,29 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useCartStore } from "../hooks/useCartStore";
 import ThemeToggle from "./ThemeToggle";
+import SearchForm from "./SearchForm";
 const LINKS = [
-  { label: "دسته‌بندی‌ها", href: "#categories" },
-  { label: "پیشنهاد ویژه", href: "#special-offers" },
-  { label: "محصولات", href: "#tents" },
-  { label: "تماس با ما", href: "#contact" },
+  { label: "دسته‌بندی‌ها", hash: "categories" },
+  { label: "پیشنهاد ویژه", hash: "offers" },
+  { label: "محصولات", hash: "all" },
+  { label: "تماس با ما", hash: "contact" },
 ];
 
 export default function Header() {
+  const navigate = useNavigate();
   const cartCount = useCartStore((state) =>
     state.lines.reduce((count, line) => count + line.quantity, 0),
   );
   return (
     <>
-      <a href="#main-content" className="skip-link">پرش به محتوای اصلی</a>
+      <a href="#main-content" className="skip-link" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}>پرش به محتوای اصلی</a>
       <header>
         <div className="info-nav">🎁 با خرید ۲ محصول یکی هدیه بگیر 🎁</div>
         <div className="logo-container">
-          <a href="#" className="logo">
+          <Link to="/" className="logo">
             <svg viewBox="0 0 100 70" className="logo-mark" aria-hidden="true">
               <circle cx="66" cy="20" r="14" className="sun" />
               <polygon points="2,66 38,14 74,66" className="mountain-back" />
@@ -28,16 +33,8 @@ export default function Header() {
               <strong className="logo-text">HERMAN SHOP</strong>
               <span className="logo-sub">GEAR FOR A WILDER LIFE</span>
             </span>
-          </a>
-          <div className="search">
-            <input id="search-box" type="search" aria-label="جستجوی محصول" placeholder="جستجو محصول..." />
-            <button type="button" className="search-btn" aria-label="جستجو">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-                <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="currentColor" strokeWidth="2" />
-              </svg>
-            </button>
-          </div>
+          </Link>
+          <SearchForm />
           <ThemeToggle />
           <Link to="/cart" className="cart" aria-label="سبد خرید">
             <span className="btn-icon" aria-hidden="true">🛒</span>
@@ -46,7 +43,13 @@ export default function Header() {
           </Link>
         </div>
         <nav className="main-nav" aria-label="منوی اصلی">
-          {LINKS.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+          {LINKS.map((link) => <Link key={link.hash} to="/" onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            void navigate({ to: "/" }).then(() => {
+              window.requestAnimationFrame(() => document.getElementById(link.hash)?.scrollIntoView({ behavior: "smooth" }));
+            });
+          }}>{link.label}</Link>)}
         </nav>
       </header>
     </>
