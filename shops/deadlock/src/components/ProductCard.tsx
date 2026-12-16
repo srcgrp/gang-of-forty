@@ -4,6 +4,7 @@ import { calculateDiscountedPrice } from "../shared/pricing";
 import { useCartStore } from "../hooks/useCartStore";
 import { Notyf } from "notyf";
 import confetti from "canvas-confetti";
+import { memo } from "react";
 
 const notyf = new Notyf();
 
@@ -13,14 +14,17 @@ type ProductCardProps = {
   stockCount: number;
 };
 
-export default function ProductCard({
+function ProductCard({
   product,
   offer,
   stockCount,
 }: ProductCardProps) {
-  const addToCart = useCartStore((state) => state.add);
+  const addToCart = useCartStore((state) => state.addAvailable);
   const handleAdd = () => {
-    addToCart(product.id);
+    if (!addToCart(product.id, stockCount)) {
+      notyf.error("تعداد در سبد از موجودی بیشتر نمی‌شود.");
+      return;
+    }
     notyf.success(`${product.name} به سبد خرید اضافه شد`);
     confetti({ particleCount: 60, spread: 70 });
   };
@@ -62,3 +66,5 @@ export default function ProductCard({
     </article>
   );
 }
+
+export default memo(ProductCard);

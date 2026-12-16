@@ -11,7 +11,7 @@ const notyf = new Notyf();
 export default function ProductPage() {
   const { productId } = useParams({ from: "/product/$productId" });
   const { state, retry } = useCatalog();
-  const addToCart = useCartStore((store) => store.add);
+  const addToCart = useCartStore((store) => store.addAvailable);
 
   if (state.status === "loading") {
     return <main className="product-detail-page"><p role="status">در حال بارگذاری محصول...</p></main>;
@@ -52,7 +52,10 @@ export default function ProductPage() {
   const price = offer ? calculateDiscountedPrice(product.price, offer.percent) : product.price;
   const stockCount = state.stock.items[product.id] ?? 0;
   const handleAdd = () => {
-    addToCart(product.id);
+    if (!addToCart(product.id, stockCount)) {
+      notyf.error("تعداد در سبد از موجودی بیشتر نمی‌شود.");
+      return;
+    }
     notyf.success(`${product.name} به سبد خرید اضافه شد`);
     confetti({ particleCount: 60, spread: 70 });
   };
@@ -80,7 +83,7 @@ export default function ProductPage() {
           </div>
         </article>
       </main>
-      <CartPanel products={state.products} />
+      <CartPanel products={state.products} offers={state.offers} stock={state.stock} />
     </>
   );
 }

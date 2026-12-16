@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useCartStore } from "../hooks/useCartStore";
 import ThemeToggle from "./ThemeToggle";
 const LINKS = [
@@ -38,11 +39,11 @@ export default function Header() {
             </button>
           </div>
           <ThemeToggle />
-          <button type="button" className="cart" aria-label="سبد خرید">
+          <Link to="/cart" className="cart" aria-label="سبد خرید">
             <span className="btn-icon" aria-hidden="true">🛒</span>
             <span className="btn-text">سبد خرید</span>
             <span className="cart-count">{cartCount.toLocaleString("fa-IR")}</span>
-          </button>
+          </Link>
         </div>
         <nav className="main-nav" aria-label="منوی اصلی">
           {LINKS.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}

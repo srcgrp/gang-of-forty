@@ -29,7 +29,7 @@ export default function HomePage() {
           onRetry={retry}
         />
       ))}
-      {state.status === "success" && <CartPanel products={catalog.products} />}
+      {state.status === "success" && <CartPanel products={catalog.products} offers={catalog.offers} stock={catalog.stock} />}
     </>
   );
 }

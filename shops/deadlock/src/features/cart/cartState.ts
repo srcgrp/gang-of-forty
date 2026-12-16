@@ -1,4 +1,5 @@
-import type { CartLine, Product } from "../../types";
+import type { CartLine, Offer, Product } from "../../types";
+import { productPrice } from "../../shared/pricing";
 
 export function addToCart(cart: CartLine[], productId: number): CartLine[] {
   const existingLine = cart.find((line) => line.productId === productId);
@@ -18,9 +19,9 @@ export function removeFromCart(cart: CartLine[], productId: number): CartLine[] 
   return cart.filter((line) => line.productId !== productId);
 }
 
-export function cartTotal(cart: CartLine[], products: Product[]): number {
+export function cartTotal(cart: CartLine[], products: Product[], offers: Offer[]): number {
   return cart.reduce((total, line) => {
     const product = products.find((item) => item.id === line.productId);
-    return total + (product ? product.price * line.quantity : 0);
+    return total + (product ? productPrice(product, offers) * line.quantity : 0);
   }, 0);
 }

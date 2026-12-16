@@ -31,7 +31,7 @@ export default function PlpPage() {
         <Link to="/plp/$carouselId" params={{ carouselId }} search={{ sort: "price" }} aria-current={sort === "price" ? "page" : undefined}>ارزان‌ترین</Link>
       </nav>
       <ProductGrid id="plp" title={carousel?.title ?? "فهرست محصولات"} products={products ?? []} status={state.status} message={message} stock={state.status === "success" ? state.stock : undefined} offers={catalog.offers} isPlp onRetry={retry} />
-      {state.status === "success" && <CartPanel products={catalog.products} />}
+      {state.status === "success" && <CartPanel products={catalog.products} offers={catalog.offers} stock={catalog.stock} />}
     </>
   );
 }
