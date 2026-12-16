@@ -1649,7 +1649,56 @@ summary:focus-visible {
     color: var(--retry-text);
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .cart { text-decoration: none; }
+.home-banners, .home-promos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+    width: min(1100px, calc(100% - 32px));
+    margin: 24px auto;
+}
+.home-banner, .home-promos a {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--panel);
+    color: var(--text);
+    padding: 18px 22px;
+}
+.home-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.home-banner h2, .home-banner p { margin: 0 0 8px; }
+.home-banner > span { font-size: 3rem; }
+.home-banner a { color: var(--action-text); background: var(--action-bg); border-radius: 999px; padding: 6px 12px; display: inline-block; text-decoration: none; }
+.home-promos a { text-decoration: none; font-weight: 700; }
+.app[data-theme="dark"] .home-banner, .app[data-theme="dark"] .home-promos a { background: #253124; color: #f1e8d6; }
+.search-suggestions {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+.search-suggestions ul { list-style: none; margin: 0; padding: 0; }
+.search-suggestions li { padding: 8px 12px; border-radius: 9px; cursor: pointer; }
+.search-suggestions li:hover, .search-suggestions li[aria-selected="true"] { background: var(--card); }
+.search-suggestions p { margin: 8px; }
+.app[data-theme="dark"] .search-suggestions { background: #253124; color: #f1e8d6; }
 .cart-page, .checkout-page { width: min(620px, calc(100% - 32px)); margin: 24px auto; }
 .cart-quantity { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .cart-quantity button { padding: 4px 10px; }
@@ -1677,7 +1726,7 @@ summary:focus-visible {
 }
 .checkout-page textarea { min-height: 100px; resize: vertical; }
 .checkout-page [role="alert"] { color: var(--danger, #a8322b); margin: 0; }
-.checkout-page button {
+.checkout-page button, .sale-countdown button {
     min-height: 42px;
     padding: 8px 18px;
     border: 0;
@@ -1688,23 +1737,35 @@ summary:focus-visible {
     font-weight: 700;
     cursor: pointer;
 }
-
-.app[data-theme="dark"] .checkout-page form, .app[data-theme="dark"] .checkout-page input, .app[data-theme="dark"] .checkout-page textarea { background: #253124; color: #f1e8d6; }
-
-.search-suggestions {
-    position: absolute;
-    inset-inline: 0;
-    top: calc(100% + 6px);
-    z-index: 20;
-    padding: 8px;
+.sale-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: min(900px, calc(100% - 32px));
+    margin: 24px auto;
+    padding: 16px 22px;
     border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--surface);
+    border-radius: 20px;
+    background: var(--panel);
     color: var(--text);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 6px 18px rgba(47, 58, 38, 0.12);
 }
-.search-suggestions ul { list-style: none; margin: 0; padding: 0; }
-.search-suggestions li { padding: 8px 12px; border-radius: 9px; cursor: pointer; }
-.search-suggestions li:hover, .search-suggestions li[aria-selected="true"] { background: var(--card); }
-.search-suggestions p { margin: 8px; }
-.app[data-theme="dark"] .search-suggestions { background: #253124; color: #f1e8d6; }
+.sale-countdown h2, .sale-countdown p { margin: 0; }
+.sale-countdown h2 { font-size: 1.15rem; }
+.sale-countdown [role="timer"] {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--action-bg);
+    color: var(--action-text);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.3rem;
+}
+.app[data-theme="dark"] .checkout-page form,
+.app[data-theme="dark"] .sale-countdown,
+.app[data-theme="dark"] .checkout-page input,
+.app[data-theme="dark"] .checkout-page textarea {
+    background: #253124;
+    color: #f1e8d6;
+}

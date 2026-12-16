@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { getJSON, isOffer, isProduct, isStock } from "../api/api";
+import { getJSON, isHome, isOffer, isProduct, isStock } from "../api/api";
 import { keepValid } from "../api/validation";
 import type { Catalog, LoadState } from "../types";
 
@@ -10,8 +10,9 @@ export function useCatalogRequest() {
   useEffect(() => {
     let ignore = false;
 
-    Promise.all([getJSON("products"), getJSON("stock"), getJSON("offers")])
-      .then(([rawProducts, rawStock, rawOffers]) => {
+    const home = getJSON("home").then((value) => isHome(value) ? value : null).catch(() => null);
+    Promise.all([getJSON("products"), getJSON("stock"), getJSON("offers"), home])
+      .then(([rawProducts, rawStock, rawOffers, homeContent]) => {
         const products = keepValid(rawProducts, isProduct, "products");
         const offers = keepValid(rawOffers, isOffer, "offers");
         if (!isStock(rawStock)) throw new Error("داده موجودی معتبر نیست.");
@@ -20,7 +21,7 @@ export function useCatalogRequest() {
           setState({ status: "empty" });
           return;
         }
-        setState({ status: "success", products, stock: rawStock, offers });
+        setState({ status: "success", products, stock: rawStock, offers, home: homeContent });
       })
       .catch((error: unknown) => {
         if (ignore) return;

@@ -18,7 +18,7 @@ export type Category = {
 };
 export type Offer = { productId: number; percent: number; label: string };
 export type Stock = { updatedAt: string; items: Record<string, number> };
-export const API_FILES = ["products", "offers", "stock"] as const;
+export const API_FILES = ["products", "offers", "stock", "home"] as const;
 export type ApiFile = (typeof API_FILES)[number];
 
 export type ProductCard = Pick<Product, "emoji" | "name" | "price" | "unit">;
@@ -32,6 +32,10 @@ export type ScheduleItem = {
   days: string;
   time: string;
 };
+
+export type HomeBanner = { title: string; text: string; emoji: string; cta: ShopLink };
+export type HomePromo = { text: string; emoji: string; color: string; href: string };
+export type HomeContent = { hero: HomeBanner; side: HomeBanner; promos: HomePromo[] };
 
 export type Shop = {
   name: string;
@@ -60,6 +64,7 @@ export type Catalog = {
   products: Product[];
   stock: Stock;
   offers: Offer[];
+  home?: HomeContent | null;
 };
 
 export type LoadState<T> =
